@@ -1,0 +1,1665 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Matre? Gue lebih gila</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar { width: 4px; height: 4px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.28); border-radius: 9999px; }
+
+        .iphone-bg {
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            transition: background-image 0.35s ease;
+        }
+
+        .ios-glass {
+            background: rgba(242, 242, 245, 0.72);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.45);
+        }
+        .ios-glass-hover:hover {
+            background: rgba(255, 255, 255, 0.84);
+        }
+        .ios-dock {
+            background: rgba(255, 255, 255, 0.24);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+
+        /* Ekor Bubble WhatsApp iOS */
+        .wa-bubble-them {
+            background: #202c33;
+            color: #e9edef;
+            border-radius: 16px;
+            border-bottom-left-radius: 4px;
+            position: relative;
+        }
+        .wa-bubble-them::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: -6px;
+            width: 12px;
+            height: 14px;
+            background: #202c33;
+            clip-path: polygon(100% 0, 0 100%, 100% 100%);
+        }
+
+        .wa-bubble-me {
+            background: #005c4b;
+            color: #f8fafc;
+            border-radius: 16px;
+            border-bottom-right-radius: 4px;
+            position: relative;
+        }
+        .wa-bubble-me::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            right: -6px;
+            width: 12px;
+            height: 14px;
+            background: #005c4b;
+            clip-path: polygon(0 0, 0 100%, 100% 100%);
+        }
+
+        @keyframes shakeIOS {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-10px); }
+            40%, 80% { transform: translateX(10px); }
+        }
+        .animate-shake {
+            animation: shakeIOS 0.38s cubic-bezier(.36,.07,.19,.97) both;
+        }
+
+        @keyframes appOpen {
+            from { opacity: 0; transform: scale(0.92) translateY(16px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .app-transition {
+            animation: appOpen 0.26s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes swipeHintBounce {
+            0%, 100% { transform: translateY(0); opacity: 0.85; }
+            50% { transform: translateY(-4px); opacity: 1; }
+        }
+        .swipe-hint {
+            animation: swipeHintBounce 2s infinite ease-in-out;
+        }
+
+        .dot-bounce { animation: dotBounce 1.4s infinite ease-in-out both; }
+        .dot-bounce:nth-child(1) { animation-delay: -0.32s; }
+        .dot-bounce:nth-child(2) { animation-delay: -0.16s; }
+        @keyframes dotBounce {
+            0%, 80%, 100% { transform: scale(0); opacity: 0.4; }
+            40% { transform: scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+<body class="bg-black text-slate-100 h-[100dvh] w-screen overflow-hidden flex items-center justify-center sm:p-3 select-none">
+
+    <!-- =================================================================== -->
+    <!-- BINGKAI UTAMA IPHONE                                                -->
+    <!-- =================================================================== -->
+    <div class="relative w-full h-full sm:max-w-[410px] sm:h-[850px] sm:max-h-[96dvh] bg-[#0a0a0c] sm:rounded-[54px] sm:p-[10px] sm:shadow-[0_0_80px_rgba(0,0,0,0.95)] sm:border-[3px] sm:border-slate-800/90 flex flex-col shrink-0">
+
+        <!-- Tombol Fisik Samping iPhone -->
+        <div class="hidden sm:block absolute -left-[5px] top-28 w-[3px] h-8 bg-slate-700 rounded-l"></div>
+        <div class="hidden sm:block absolute -left-[5px] top-40 w-[3px] h-14 bg-slate-700 rounded-l"></div>
+        <div class="hidden sm:block absolute -left-[5px] top-56 w-[3px] h-14 bg-slate-700 rounded-l"></div>
+        <div class="hidden sm:block absolute -right-[5px] top-44 w-[3px] h-20 bg-slate-700 rounded-r"></div>
+
+        <!-- LAYAR DALAM IPHONE -->
+        <div id="iphone-screen" class="relative w-full h-full sm:rounded-[44px] overflow-hidden iphone-bg flex flex-col justify-between bg-neutral-900">
+            <!-- Overlay Halus -->
+            <div id="wallpaper-dimmer" class="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-black/35 pointer-events-none z-0"></div>
+
+            <!-- STATUS BAR & DYNAMIC ISLAND -->
+            <div id="status-bar" class="relative z-30 pt-3 px-6 flex items-center justify-between text-[13px] font-bold text-white shrink-0">
+                <div class="flex items-center gap-1">
+                    <span id="status-time" class="tracking-tight">23.42</span>
+                    <span class="text-[10px] leading-none">♥</span>
+                </div>
+
+                <!-- Dynamic Island -->
+                <button onclick="toggleSound()" title="Suara Notifikasi" class="w-[96px] h-[25px] bg-black rounded-full flex items-center justify-between px-2.5 border border-white/10 shadow-md">
+                    <span class="w-2 h-2 rounded-full bg-indigo-950 ring-1 ring-indigo-500/40"></span>
+                    <span id="island-text" class="text-[9px] text-slate-300 font-medium truncate max-w-[54px]">Silent</span>
+                    <span id="island-sound-dot" class="w-2 h-2 rounded-full bg-rose-500/80"></span>
+                </button>
+
+                <!-- Sinyal, WiFi, Baterai iOS -->
+                <div class="flex items-center gap-1.5 text-[11px]">
+                    <i class="fa-solid fa-signal"></i>
+                    <i class="fa-solid fa-wifi"></i>
+                    <div class="px-1 py-[1px] rounded-[4px] border border-white/80 text-[9px] font-extrabold leading-none bg-white text-black">
+                        85
+                    </div>
+                </div>
+            </div>
+
+            <!-- =============================================================== -->
+            <!-- SCREEN 1: IPHONE LOCK SCREEN (USAP KE ATAS UNTUK BUKA KUNCI)    -->
+            <!-- =============================================================== -->
+            <div id="screen-lock" class="relative z-25 flex-1 flex flex-col justify-between px-4 pt-6 pb-2 overflow-y-auto transition-all duration-300 ease-out">
+                <div class="text-center mt-1">
+                    <div id="lock-date" class="text-[16px] font-medium text-white/95 drop-shadow">
+                        Senin, 16 November
+                    </div>
+                    <div id="lock-time" class="text-[82px] leading-[0.95] font-bold tracking-tight text-white drop-shadow-md mt-1">
+                        23:42
+                    </div>
+                </div>
+
+                <!-- 3 NOTIFIKASI DI BAGIAN BAWAH LAYAR -->
+                <div class="mt-auto space-y-2 pb-3">
+                    <!-- Notif 1: WhatsApp Suami -->
+                    <button onclick="swipeUpToPasscode('wa')" class="w-full text-left ios-glass ios-glass-hover rounded-[22px] px-3.5 py-2.5 shadow-lg transition transform active:scale-[0.98]">
+                        <div class="flex items-center gap-3">
+                            <div class="relative shrink-0">
+                                <img id="ls-n1-img" src="arthur.jpeg" alt="Arthur" class="w-10 h-10 rounded-full object-cover bg-slate-700">
+                                <span class="absolute -bottom-0.5 -right-0.5 w-4 h-4 rounded-full bg-[#25D366] border-[1.5px] border-white flex items-center justify-center text-[9px] text-white shadow-sm overflow-hidden">
+                                    <img src="icon wa.jpg" alt="WhatsApp" class="w-full h-full object-cover">
+                                </span>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <div class="flex items-center justify-between gap-2">
+                                    <h3 id="ls-n1-title" class="text-[13px] font-bold text-slate-900 truncate">atm berjalan gue</h3>
+                                    <span id="ls-n1-time" class="text-[11px] text-slate-600 shrink-0">24m lalu</span>
+                                </div>
+                                <p id="ls-n1-body" class="text-[12px] text-slate-800 line-clamp-2 leading-snug">
+                                    sayang, maaf ya aku pulang telat mungkin pulang pagi maaf ya sayang
+                                </p>
+                            </div>
+                        </div>
+                    </button>
+
+                    <!-- Notif 2: WhatsApp Sahabat -->
+                    <button onclick="swipeUpToPasscode('wa')" class="w-full text-left ios-glass ios-glass-hover rounded-[22px] px-3.5 py-2.5 shadow-lg transition transform active:scale-[0.98]">
+                        <div class="flex items-center gap-3">
+                            <div class="relative shrink-0">
+                                <img id="ls-n2-img" src="teman.jpeg" alt="Teman" class="w-10 h-10 rounded-full object-cover bg-slate-700">
+                                <span class="absolute -bottom-0.5 -right-0.5 w-4 h-4 rounded-full bg-[#25D366] border-[1.5px] border-white flex items-center justify-center text-[9px] text-white shadow-sm overflow-hidden">
+                                    <img src="icon wa.jpg" alt="WhatsApp" class="w-full h-full object-cover">
+                                </span>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <div class="flex items-center justify-between gap-2">
+                                    <h3 id="ls-n2-title" class="text-[13px] font-bold text-slate-900 truncate">selenn luvv</h3>
+                                    <span id="ls-n2-time" class="text-[11px] text-slate-600 shrink-0">9m lalu</span>
+                                </div>
+                                <p id="ls-n2-body" class="text-[12px] text-slate-800 line-clamp-2 leading-snug">
+                                    aku kerumah mu ya? no no nangis dulu.
+                                </p>
+                            </div>
+                        </div>
+                    </button>
+
+                    <!-- Notif 3: Pemberitahuan DANA -->
+                    <button onclick="swipeUpToPasscode('dana')" class="w-full text-left ios-glass ios-glass-hover rounded-[22px] px-3.5 py-2.5 shadow-lg transition transform active:scale-[0.98]">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-[11px] bg-[#118EEA] flex items-center justify-center text-white shrink-0 shadow-sm overflow-hidden">
+                                <img src="icon dana.jpg" alt="DANA" class="w-full h-full object-cover">
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <div class="flex items-center justify-between gap-2">
+                                    <h3 id="ls-n3-title" class="text-[13px] font-bold text-slate-900 truncate">DANA</h3>
+                                    <span id="ls-n3-time" class="text-[11px] text-slate-600 shrink-0">sekarang</span>
+                                </div>
+                                <p id="ls-n3-body" class="text-[12px] text-slate-800 line-clamp-2 leading-snug">
+                                    Transaksi Rp 4.000.000 dari Bank BCA ke DANA berhasil. Saldo DANA kamu sekarang Rp 10.000.000.
+                                </p>
+                            </div>
+                        </div>
+                    </button>
+                </div>
+
+                <!-- Bawah Lock Screen -->
+                <div class="pt-1 pb-1 flex items-center justify-between px-4">
+                    <button onclick="showToast('Senter dinyalakan')" class="w-11 h-11 rounded-full bg-black/35 backdrop-blur-md flex items-center justify-center text-white hover:bg-black/50 transition">
+                        <i class="fa-solid fa-flashlight text-sm"></i>
+                    </button>
+                    <button onclick="swipeUpToPasscode()" class="swipe-hint text-[11px] font-semibold text-white/95 tracking-wide drop-shadow px-3.5 py-1.5 rounded-full bg-black/25 backdrop-blur-sm flex items-center gap-1.5">
+                        <i class="fa-solid fa-chevron-up text-[9px]"></i> Usap ke atas untuk membuka
+                    </button>
+                    <button onclick="swipeUpToPasscode('gallery')" class="w-11 h-11 rounded-full bg-black/35 backdrop-blur-md flex items-center justify-center text-white hover:bg-black/50 transition">
+                        <i class="fa-solid fa-camera text-sm"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- =============================================================== -->
+            <!-- SCREEN 1.5: PASSCODE SCREEN (PIN 0612, TANPA PETUNJUK)          -->
+            <!-- =============================================================== -->
+            <div id="screen-passcode" class="absolute inset-0 z-30 bg-black/80 backdrop-blur-xl flex flex-col items-center justify-center p-6 text-white hidden app-transition">
+                <div class="text-center space-y-4 max-w-xs w-full">
+                    <div class="w-12 h-12 rounded-full bg-slate-800 mx-auto flex items-center justify-center text-lg text-sky-400">
+                        <i class="fa-solid fa-lock"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-base font-bold">Masukkan Kode Sandi</h3>
+                    </div>
+
+                    <!-- Titik PIN -->
+                    <div id="passcode-dots" class="flex justify-center gap-3 py-2">
+                        <span class="w-3.5 h-3.5 rounded-full border-2 border-white/80 bg-transparent transition"></span>
+                        <span class="w-3.5 h-3.5 rounded-full border-2 border-white/80 bg-transparent transition"></span>
+                        <span class="w-3.5 h-3.5 rounded-full border-2 border-white/80 bg-transparent transition"></span>
+                        <span class="w-3.5 h-3.5 rounded-full border-2 border-white/80 bg-transparent transition"></span>
+                    </div>
+
+                    <!-- Keypad Angka -->
+                    <div class="grid grid-cols-3 gap-3 pt-2">
+                        <button onclick="pressPinDigit('1')" class="w-16 h-16 rounded-full bg-white/10 hover:bg-white/20 text-xl font-bold mx-auto flex items-center justify-center transition">1</button>
+                        <button onclick="pressPinDigit('2')" class="w-16 h-16 rounded-full bg-white/10 hover:bg-white/20 text-xl font-bold mx-auto flex items-center justify-center transition">2</button>
+                        <button onclick="pressPinDigit('3')" class="w-16 h-16 rounded-full bg-white/10 hover:bg-white/20 text-xl font-bold mx-auto flex items-center justify-center transition">3</button>
+                        <button onclick="pressPinDigit('4')" class="w-16 h-16 rounded-full bg-white/10 hover:bg-white/20 text-xl font-bold mx-auto flex items-center justify-center transition">4</button>
+                        <button onclick="pressPinDigit('5')" class="w-16 h-16 rounded-full bg-white/10 hover:bg-white/20 text-xl font-bold mx-auto flex items-center justify-center transition">5</button>
+                        <button onclick="pressPinDigit('6')" class="w-16 h-16 rounded-full bg-white/10 hover:bg-white/20 text-xl font-bold mx-auto flex items-center justify-center transition">6</button>
+                        <button onclick="pressPinDigit('7')" class="w-16 h-16 rounded-full bg-white/10 hover:bg-white/20 text-xl font-bold mx-auto flex items-center justify-center transition">7</button>
+                        <button onclick="pressPinDigit('8')" class="w-16 h-16 rounded-full bg-white/10 hover:bg-white/20 text-xl font-bold mx-auto flex items-center justify-center transition">8</button>
+                        <button onclick="pressPinDigit('9')" class="w-16 h-16 rounded-full bg-white/10 hover:bg-white/20 text-xl font-bold mx-auto flex items-center justify-center transition">9</button>
+                        <div></div>
+                        <button onclick="pressPinDigit('0')" class="w-16 h-16 rounded-full bg-white/10 hover:bg-white/20 text-xl font-bold mx-auto flex items-center justify-center transition">0</button>
+                        <button onclick="cancelPasscode()" class="text-xs text-slate-400 font-semibold flex items-center justify-center">Batal</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- =============================================================== -->
+            <!-- SCREEN 2: IPHONE HOME SCREEN (GAYA WIDGET + GRID APLIKASI)      -->
+            <!-- =============================================================== -->
+            <div id="screen-home" class="relative z-20 flex-1 flex flex-col justify-between px-4 pt-4 pb-3 hidden app-transition overflow-y-auto">
+                <!-- Baris Widget Atas -->
+                <div class="grid grid-cols-2 gap-3 shrink-0">
+                    <!-- Widget Cuaca -->
+                    <div class="rounded-[24px] bg-gradient-to-br from-sky-500/90 to-indigo-700/90 backdrop-blur-xl border border-white/25 p-3.5 text-white shadow-lg flex flex-col justify-between min-h-[124px]">
+                        <div>
+                            <div id="widget-city" class="text-[12px] font-bold tracking-tight">Bogor</div>
+                            <div id="widget-temp" class="text-[28px] font-bold leading-tight mt-0.5">19°</div>
+                        </div>
+                        <div class="text-[10.5px] text-white/90 leading-tight mt-2">
+                            <div class="flex items-center gap-1 font-medium">
+                                <i class="fa-solid fa-cloud-moon text-[10px]"></i>
+                                <span id="widget-cond">Hujan Malam</span>
+                            </div>
+                            <div id="widget-range" class="text-white/75 mt-0.5">T:23° R:17°</div>
+                        </div>
+                    </div>
+
+                    <!-- Widget Tanggal & Catatan -->
+                    <button onclick="openApp('notes')" class="text-left rounded-[24px] bg-white/95 backdrop-blur-xl border border-white/50 p-3.5 text-slate-900 shadow-lg flex flex-col justify-between min-h-[124px] transition active:scale-[0.98]">
+                        <div>
+                            <div id="widget-day-label" class="text-[10px] font-extrabold uppercase tracking-wider text-rose-500">SENIN</div>
+                            <div id="widget-date-num" class="text-[30px] font-bold leading-none text-slate-900 mt-0.5">16</div>
+                        </div>
+                        <div class="mt-2">
+                            <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[10px] font-semibold truncate max-w-full">
+                                <i class="fa-solid fa-note-sticky text-[9px]"></i>
+                                <span id="widget-note-tag" class="truncate">Catatan Malam</span>
+                            </div>
+                        </div>
+                    </button>
+                </div>
+
+                <!-- Grid Ikon Aplikasi iOS -->
+                <div class="grid grid-cols-4 gap-y-4 gap-x-2.5 my-auto py-3">
+                    <!-- WhatsApp -->
+                    <button onclick="openApp('wa')" class="flex flex-col items-center gap-1 group relative">
+                        <div class="relative w-[56px] h-[56px]">
+                            <div class="w-full h-full rounded-[18px] bg-[#25D366] overflow-hidden shadow-lg group-active:scale-95 transition flex items-center justify-center">
+                                <img src="icon wa.jpg" alt="WhatsApp" class="w-full h-full object-cover">
+                            </div>
+                            <span id="badge-wa-count" class="absolute -top-1.5 -right-1.5 min-w-[20px] h-[20px] px-1 rounded-full bg-rose-600 text-white text-[10px] font-extrabold flex items-center justify-center shadow ring-2 ring-black/60 z-10">2</span>
+                        </div>
+                        <span class="text-[10.5px] font-medium text-white drop-shadow">WhatsApp</span>
+                    </button>
+
+                    <!-- Instagram -->
+                    <button onclick="openApp('ig')" class="flex flex-col items-center gap-1 group">
+                        <div class="w-[56px] h-[56px] rounded-[18px] bg-gradient-to-tr from-amber-400 via-rose-500 to-purple-600 flex items-center justify-center text-white text-xl shadow-lg group-active:scale-95 transition overflow-hidden">
+                            <img src="icon ig.jpg" alt="Instagram" class="w-full h-full object-cover">
+                        </div>
+                        <span class="text-[10.5px] font-medium text-white drop-shadow">Instagram</span>
+                    </button>
+
+                    <!-- Twitter / X -->
+                    <button onclick="openApp('twitter')" class="flex flex-col items-center gap-1 group">
+                        <div class="w-[56px] h-[56px] rounded-[18px] bg-[#1d9bf0] flex items-center justify-center text-white text-xl shadow-lg group-active:scale-95 transition overflow-hidden">
+                            <img src="icon twit.jpg" alt="Twitter" class="w-full h-full object-cover">
+                        </div>
+                        <span class="text-[10.5px] font-medium text-white drop-shadow">Twitter</span>
+                    </button>
+
+                    <!-- Galeri -->
+                    <button onclick="openApp('gallery')" class="flex flex-col items-center gap-1 group">
+                        <div class="w-[56px] h-[56px] rounded-[18px] bg-gradient-to-tr from-amber-200 via-orange-400 to-rose-600 flex items-center justify-center text-white text-xl shadow-lg group-active:scale-95 transition overflow-hidden">
+                            <img src="icon galeri.jpg" alt="Galeri" class="w-full h-full object-cover">
+                        </div>
+                        <span class="text-[10.5px] font-medium text-white drop-shadow">Galeri</span>
+                    </button>
+
+                    <!-- DANA -->
+                    <button onclick="openApp('dana')" class="flex flex-col items-center gap-1 group">
+                        <div class="w-[56px] h-[56px] rounded-[18px] bg-[#118EEA] flex items-center justify-center text-white text-xl shadow-lg group-active:scale-95 transition overflow-hidden">
+                            <img src="icon dana.jpg" alt="DANA" class="w-full h-full object-cover">
+                        </div>
+                        <span class="text-[10.5px] font-medium text-white drop-shadow">DANA</span>
+                    </button>
+
+                    <!-- Catatan / Notes -->
+                    <button onclick="openApp('notes')" class="flex flex-col items-center gap-1 group">
+                        <div class="w-[56px] h-[56px] rounded-[18px] bg-[#fbc02d] text-slate-900 flex items-center justify-center text-xl shadow-lg group-active:scale-95 transition overflow-hidden">
+                            <img src="icon note.jpg" alt="Notes" class="w-full h-full object-cover">
+                        </div>
+                        <span class="text-[10.5px] font-medium text-white drop-shadow">Catatan</span>
+                    </button>
+
+                    <!-- Story IG -->
+                    <button onclick="openApp('ig')" class="flex flex-col items-center gap-1 group">
+                        <div class="w-[56px] h-[56px] rounded-[18px] bg-gradient-to-tr from-pink-500 to-amber-400 flex items-center justify-center text-white text-xl shadow-lg group-active:scale-95 transition overflow-hidden">
+                            <img src="icon ig.jpg" alt="Instagram" class="w-full h-full object-cover">
+                        </div>
+                        <span class="text-[10.5px] font-medium text-white drop-shadow">Story</span>
+                    </button>
+
+                    <!-- Kunci Layar -->
+                    <button onclick="lockPhoneNow()" class="flex flex-col items-center gap-1 group">
+                        <div class="w-[56px] h-[56px] rounded-[18px] bg-slate-900/90 border border-slate-700 flex items-center justify-center text-slate-300 text-lg shadow-lg group-active:scale-95 transition">
+                            <i class="fa-solid fa-lock"></i>
+                        </div>
+                        <span class="text-[10.5px] font-medium text-white drop-shadow">Kunci</span>
+                    </button>
+                </div>
+
+                <!-- Indikator Halaman Titik -->
+                <div class="flex justify-center gap-1.5 mb-2 shrink-0">
+                    <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-white/40"></span>
+                </div>
+
+                <!-- Dock Bawah Home Screen -->
+                <div class="ios-dock rounded-[28px] p-2.5 flex items-center justify-around shrink-0">
+                    <button onclick="openApp('wa')" class="w-12 h-12 rounded-[16px] bg-[#25D366] text-white flex items-center justify-center text-xl shadow active:scale-95 transition overflow-hidden">
+                        <img src="icon wa.jpg" alt="WhatsApp" class="w-full h-full object-cover">
+                    </button>
+                    <button onclick="openApp('twitter')" class="w-12 h-12 rounded-[16px] bg-[#1d9bf0] text-white flex items-center justify-center text-xl shadow active:scale-95 transition overflow-hidden">
+                        <img src="icon twit.jpg" alt="Twitter" class="w-full h-full object-cover">
+                    </button>
+                    <button onclick="openApp('ig')" class="w-12 h-12 rounded-[16px] bg-gradient-to-tr from-amber-400 via-rose-500 to-purple-600 text-white flex items-center justify-center text-xl shadow active:scale-95 transition overflow-hidden">
+                        <img src="icon ig.jpg" alt="Instagram" class="w-full h-full object-cover">
+                    </button>
+                    <button onclick="openApp('gallery')" class="w-12 h-12 rounded-[16px] bg-gradient-to-tr from-amber-200 via-orange-400 to-rose-600 text-white flex items-center justify-center text-xl shadow active:scale-95 transition overflow-hidden">
+                        <img src="icon galeri.jpg" alt="Galeri" class="w-full h-full object-cover">
+                    </button>
+                </div>
+            </div>
+
+            <!-- =============================================================== -->
+            <!-- APP 1: WHATSAPP (TAMPILAN AWAL GELAP ALA REFERENSI)             -->
+            <!-- =============================================================== -->
+            <div id="app-wa" class="relative z-20 flex-1 flex flex-col bg-[#0b1014] text-white hidden app-transition overflow-hidden">
+                <!-- Sub-view A: Daftar Kontak WhatsApp -->
+                <div id="wa-list-view" class="flex-1 flex flex-col bg-[#0b1014] overflow-hidden">
+                    <div class="px-4 pt-2 pb-1.5 flex items-center justify-between shrink-0">
+                        <button onclick="goHomeScreen()" class="w-7 h-7 rounded-full bg-[#1f2428] text-slate-200 flex items-center justify-center text-xs" title="Kembali ke Menu">
+                            <i class="fa-solid fa-ellipsis"></i>
+                        </button>
+                        <div class="flex items-center gap-2.5">
+                            <button onclick="showToast('Kamera WhatsApp')" class="w-7 h-7 rounded-full bg-[#1f2428] text-slate-200 flex items-center justify-center text-xs">
+                                <i class="fa-solid fa-camera"></i>
+                            </button>
+                            <button onclick="showToast('Chat Baru')" class="w-7 h-7 rounded-full bg-[#25D366] text-black flex items-center justify-center text-xs font-bold">
+                                <i class="fa-solid fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="px-4 pb-2 shrink-0">
+                        <h2 class="text-[28px] font-extrabold text-white tracking-tight leading-tight">Chats</h2>
+                        <div class="mt-2 bg-[#1f2428] rounded-xl px-3 py-1.5 flex items-center gap-2 text-slate-400 text-[12.5px]">
+                            <i class="fa-solid fa-magnifying-glass text-xs"></i>
+                            <input id="wa-search-input" type="text" oninput="renderWaContacts()" placeholder="Search or ask assistant" class="w-full bg-transparent text-white placeholder-slate-400 focus:outline-none">
+                        </div>
+                    </div>
+
+                    <button onclick="showToast('Tidak ada arsip tambahan')" class="px-5 py-2.5 flex items-center justify-between border-b border-white/5 hover:bg-white/5 transition shrink-0">
+                        <div class="flex items-center gap-3.5 text-slate-300">
+                            <i class="fa-solid fa-box-archive text-xs w-5 text-center text-slate-400"></i>
+                            <span class="text-[13px] font-semibold">Archived</span>
+                        </div>
+                        <span class="text-[11px] font-bold text-[#25D366]">3</span>
+                    </button>
+
+                    <div id="wa-contacts-container" class="flex-1 overflow-y-auto divide-y divide-white/5">
+                    </div>
+
+                    <div class="bg-[#12171b] border-t border-white/10 px-3 py-1.5 flex items-center justify-around text-[10px] text-slate-400 shrink-0">
+                        <button onclick="showToast('Belum ada pembaruan status')" class="flex flex-col items-center gap-0.5 hover:text-white">
+                            <i class="fa-solid fa-circle-notch text-sm"></i>
+                            <span>Updates</span>
+                        </button>
+                        <button onclick="showToast('Riwayat panggilan kosong')" class="flex flex-col items-center gap-0.5 hover:text-white">
+                            <i class="fa-solid fa-phone text-sm"></i>
+                            <span>Calls</span>
+                        </button>
+                        <button class="flex flex-col items-center gap-0.5 text-[#25D366] font-bold relative">
+                            <i class="fa-solid fa-comments text-sm"></i>
+                            <span>Chats</span>
+                        </button>
+                        <button onclick="goHomeScreen()" class="flex flex-col items-center gap-0.5 hover:text-white">
+                            <i class="fa-solid fa-house text-sm"></i>
+                            <span>Home</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Sub-view B: Ruang Obrolan Kontak -->
+                <div id="wa-room-view" class="flex-1 flex flex-col hidden overflow-hidden" style="background: linear-gradient(165deg, #111b21 0%, #0b141a 100%);">
+                    <div class="bg-[#1f2c34] px-2.5 py-2 border-b border-white/10 flex items-center justify-between shrink-0">
+                        <div class="flex items-center gap-1.5 min-w-0">
+                            <button onclick="closeWaRoom()" class="flex items-center text-sky-400 hover:opacity-80 pr-1">
+                                <i class="fa-solid fa-chevron-left text-base mr-0.5"></i>
+                                <span id="wa-back-badge" class="text-[13px] font-semibold">Chats</span>
+                            </button>
+                            <img id="wa-room-avatar" src="" alt="" class="w-9 h-9 rounded-full object-cover bg-slate-700 shrink-0">
+                            <div class="min-w-0 ml-1">
+                                <h3 id="wa-room-name" class="text-[14px] font-bold text-white truncate leading-tight">atm berjalan gue</h3>
+                                <p id="wa-room-status" class="text-[11px] text-slate-400 truncate leading-tight">online</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4 pr-1.5 text-slate-300 text-[16px]">
+                            <button onclick="showToast('Panggilan video tidak terjawab')" title="Video Call">
+                                <i class="fa-solid fa-video"></i>
+                            </button>
+                            <button onclick="showToast('Tidak ada jawaban')" title="Telepon">
+                                <i class="fa-solid fa-phone"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="wa-room-messages" class="flex-1 overflow-y-auto px-3.5 py-3 space-y-1.5">
+                    </div>
+
+                    <div id="wa-room-typing" class="px-4 py-1 hidden">
+                        <div class="inline-flex items-center gap-1 px-3 py-2 rounded-2xl rounded-bl-sm bg-[#202c33] shadow-sm">
+                            <span class="w-1.5 h-1.5 bg-slate-400 rounded-full dot-bounce"></span>
+                            <span class="w-1.5 h-1.5 bg-slate-400 rounded-full dot-bounce"></span>
+                            <span class="w-1.5 h-1.5 bg-slate-400 rounded-full dot-bounce"></span>
+                        </div>
+                    </div>
+
+                    <div id="wa-room-choices" class="px-3 py-2 bg-black/40 backdrop-blur-md space-y-1.5 shrink-0 max-h-[34%] overflow-y-auto">
+                    </div>
+
+                    <form onsubmit="handleFreeWaInput(event)" class="bg-[#1f2c34] px-2.5 py-2 border-t border-white/10 flex items-center gap-2 shrink-0">
+                        <button type="button" onclick="showToast('Lampiran tidak tersedia')" class="w-7 h-7 flex items-center justify-center text-slate-300 text-lg shrink-0">
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+                        <div class="flex-1 bg-[#2a3942] rounded-full px-3 py-1.5 flex items-center justify-between">
+                            <input id="wa-free-input" type="text" placeholder="Ketik pesan..." class="w-full bg-transparent text-[13px] text-white placeholder-slate-400 focus:outline-none">
+                            <i class="fa-regular fa-face-smile text-slate-400 text-base ml-1.5 shrink-0"></i>
+                        </div>
+                        <button type="submit" class="w-8 h-8 rounded-full bg-[#00a884] text-white flex items-center justify-center text-xs shrink-0" title="Kirim">
+                            <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- =============================================================== -->
+            <!-- APP 2: TWITTER / X (CURHATAN & THREAD POV ISTRI)                -->
+            <!-- =============================================================== -->
+            <div id="app-twitter" class="relative z-20 flex-1 flex flex-col bg-black text-white hidden app-transition overflow-hidden">
+                <div class="px-4 py-2.5 border-b border-slate-800/90 flex items-center justify-between shrink-0">
+                    <div class="flex items-center gap-2.5">
+                        <img id="tw-header-avatar" src="" alt="" class="w-7 h-7 rounded-full object-cover">
+                        <span class="text-sky-400 text-lg"><i class="fa-brands fa-twitter"></i></span>
+                    </div>
+                    <button onclick="goHomeScreen()" class="px-2.5 py-1 rounded-full bg-slate-900 border border-slate-800 text-[11px] text-slate-300">
+                        Tutup
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-2 border-b border-slate-800 text-xs font-bold text-center shrink-0">
+                    <div class="py-2.5 border-b-2 border-sky-400 text-white">Untuk Anda</div>
+                    <div onclick="showToast('Menampilkan linimasa Mengikuti')" class="py-2.5 text-slate-500 cursor-pointer">Mengikuti</div>
+                </div>
+
+                <div id="twitter-feed-container" class="flex-1 overflow-y-auto divide-y divide-slate-800/90 pb-6">
+                </div>
+            </div>
+
+            <!-- =============================================================== -->
+            <!-- APP 3: INSTAGRAM                                                -->
+            <!-- =============================================================== -->
+            <div id="app-ig" class="relative z-20 flex-1 flex flex-col bg-black text-white hidden app-transition overflow-hidden">
+                <div class="px-4 py-2.5 border-b border-slate-800/80 flex items-center justify-between shrink-0">
+                    <div class="flex items-center gap-1.5">
+                        <i class="fa-solid fa-lock text-[10px] text-slate-400"></i>
+                        <span id="ig-username-top" class="text-sm font-bold tracking-tight">ochell</span>
+                    </div>
+                    <button onclick="goHomeScreen()" class="px-2.5 py-1 rounded-full bg-slate-900 text-[11px] text-slate-300">
+                        Tutup
+                    </button>
+                </div>
+
+                <div class="flex-1 overflow-y-auto">
+                    <div class="p-4 space-y-3 border-b border-slate-800/80">
+                        <div class="flex items-center gap-4">
+                            <button onclick="openIgStory()" class="relative p-[2.5px] rounded-full bg-gradient-to-tr from-amber-400 via-rose-500 to-purple-600 shrink-0 group">
+                                <img id="ig-avatar" src="profile ig.jpeg" alt="" class="w-16 h-16 rounded-full object-cover border-2 border-black">
+                                <span class="absolute -bottom-1 left-1/2 -translate-x-1/2 px-1.5 py-0.2 rounded bg-rose-600 text-[8.5px] font-bold uppercase tracking-wider">Story</span>
+                            </button>
+                            <div class="flex-1 grid grid-cols-3 text-center">
+                                <div>
+                                    <div id="ig-stat-posts" class="text-sm font-bold">1</div>
+                                    <div class="text-[10.5px] text-slate-400">Postingan</div>
+                                </div>
+                                <div>
+                                    <div id="ig-stat-followers" class="text-sm font-bold">1,4jt</div>
+                                    <div class="text-[10.5px] text-slate-400">Pengikut</div>
+                                </div>
+                                <div>
+                                    <div id="ig-stat-following" class="text-sm font-bold">11</div>
+                                    <div class="text-[10.5px] text-slate-400">Mengikuti</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h3 id="ig-display-name" class="text-xs font-bold">Ochell</h3>
+                            <p id="ig-bio" class="text-xs text-slate-300 whitespace-pre-line mt-0.5 leading-relaxed">
+                                idk.
+                            </p>
+                        </div>
+
+                        <div>
+                            <button onclick="openIgStory()" class="w-full py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold">
+                                Lihat Story Malam Ini
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="ig-feed-container" class="divide-y divide-slate-800/80 pb-6">
+                    </div>
+                </div>
+
+                <div id="ig-story-modal" class="absolute inset-0 z-30 bg-black flex flex-col justify-between p-4 hidden">
+                    <img id="ig-story-img" src="story-ig.jpg" alt="" class="absolute inset-0 w-full h-full object-cover opacity-75">
+                    <div class="absolute inset-0 bg-gradient-to-b from-black/70 via-transparent to-black/80"></div>
+
+                    <div class="relative z-10 space-y-2.5">
+                        <div class="w-full h-1 bg-white/30 rounded-full overflow-hidden">
+                            <div class="h-full bg-white w-full"></div>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <img id="ig-story-mini-avatar" src="profile ig.jpeg" alt="" class="w-7 h-7 rounded-full object-cover">
+                                <span id="ig-story-user" class="text-xs font-bold text-white">ochell</span>
+                                <span id="ig-story-time" class="text-[11px] text-white/70">12m</span>
+                            </div>
+                            <button onclick="closeIgStory()" class="w-7 h-7 rounded-full bg-black/50 text-white flex items-center justify-center">
+                                <i class="fa-solid fa-xmark"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="relative z-10 mb-6 p-4 rounded-2xl bg-black/55 backdrop-blur-md border border-white/15">
+                        <p id="ig-story-caption" class="text-xs text-white leading-relaxed text-center italic">
+                            "with my self."
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- =============================================================== -->
+            <!-- APP 4: GALERI IPHONE                                            -->
+            <!-- =============================================================== -->
+            <div id="app-gallery" class="relative z-20 flex-1 flex flex-col bg-slate-950 text-white hidden app-transition overflow-hidden">
+                <div class="px-4 py-3 border-b border-slate-800 flex items-center justify-between shrink-0">
+                    <div>
+                        <h2 class="text-base font-bold">Galeri Foto</h2>
+                    </div>
+                    <button onclick="goHomeScreen()" class="px-2.5 py-1 rounded-full bg-slate-800 text-[11px] text-slate-300">
+                        Tutup
+                    </button>
+                </div>
+
+                <div id="gallery-grid" class="flex-1 overflow-y-auto p-2 grid grid-cols-3 gap-1.5 content-start">
+                </div>
+
+                <div id="gallery-detail-modal" class="absolute inset-0 z-30 bg-black flex flex-col justify-between hidden">
+                    <div class="px-4 py-3 bg-black/80 flex items-center justify-between z-10">
+                        <button onclick="closeGalleryDetail()" class="text-sky-400 text-xs font-semibold flex items-center gap-1">
+                            <i class="fa-solid fa-chevron-left"></i> Semua Foto
+                        </button>
+                        <span id="gal-det-date" class="text-[11px] text-slate-400">16 Nov • 22:15</span>
+                    </div>
+
+                    <div class="flex-1 flex items-center justify-center bg-black overflow-hidden p-2">
+                        <img id="gal-det-img" src="story-ig.jpg" alt="makanan" class="max-w-full max-h-full object-contain rounded-xl">
+                    </div>
+
+                    <div class="p-4 bg-slate-900/95 border-t border-slate-800 space-y-1.5">
+                        <div class="flex items-center gap-1.5 text-[11px] font-semibold text-rose-300">
+                            <i class="fa-solid fa-location-dot"></i>
+                            <span id="gal-det-location">Rumah</span>
+                        </div>
+                        <p id="gal-det-story" class="text-xs text-slate-200 leading-relaxed"></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- =============================================================== -->
+            <!-- APP 5: DANA                                                     -->
+            <!-- =============================================================== -->
+            <div id="app-dana" class="relative z-20 flex-1 flex flex-col bg-[#f4f7fb] text-slate-800 hidden app-transition overflow-hidden">
+                <div class="bg-[#118EEA] text-white px-4 pt-3 pb-10 rounded-b-3xl shadow shrink-0">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-extrabold tracking-wider uppercase flex items-center gap-1.5">
+                            <i class="fa-solid fa-wallet"></i> DANA
+                        </span>
+                        <button onclick="goHomeScreen()" class="px-2.5 py-1 rounded-full bg-white/20 text-[11px] font-semibold">
+                            Tutup
+                        </button>
+                    </div>
+
+                    <div class="mt-4 flex items-end justify-between">
+                        <div>
+                            <span class="text-[10.5px] text-sky-100 block">Sisa Saldo DANA</span>
+                            <span id="dana-balance" class="text-xl font-extrabold tracking-tight">Rp 10.000.000</span>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full bg-white/20 text-[10px] font-semibold">
+                            Riwayat Malam Ini
+                        </span>
+                    </div>
+                </div>
+
+                <div class="px-4 -mt-5 flex-1 overflow-y-auto pb-4 space-y-3">
+                    <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-600 text-[10px] font-bold">
+                                <i class="fa-solid fa-circle-check mr-1"></i>Berhasil
+                            </span>
+                            <span id="dana-tx-time" class="text-[11px] text-slate-400">23:39 WIB</span>
+                        </div>
+                        <div>
+                            <h3 id="dana-tx-merchant" class="text-sm font-bold text-slate-900">Transaksi</h3>
+                            <p id="dana-tx-amount" class="text-lg font-extrabold text-[#118EEA] mt-0.5">+ Rp 4.000.000</p>
+                        </div>
+                        <p id="dana-tx-note" class="text-xs text-slate-600 bg-slate-50 p-2.5 rounded-xl border border-slate-100 leading-relaxed">
+                            Berhasil menerima transfer dari Bank BCA. Terima kasih telah menggunakan DANA untuk transaksi ini. Semoga hari Anda menyenangkan!
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- =============================================================== -->
+            <!-- APP 6: CATATAN / NOTES iOS                                      -->
+            <!-- =============================================================== -->
+            <div id="app-notes" class="relative z-20 flex-1 flex flex-col bg-[#1c1c1e] text-white hidden app-transition overflow-hidden">
+                <div class="px-4 py-3 border-b border-slate-800 flex items-center justify-between shrink-0">
+                    <span class="text-amber-400 text-xs font-bold flex items-center gap-1.5">
+                        <i class="fa-solid fa-folder-open"></i> Catatan Pribadi
+                    </span>
+                    <button onclick="goHomeScreen()" class="px-2.5 py-1 rounded-full bg-slate-800 text-[11px] text-slate-300">Tutup</button>
+                </div>
+                <div class="p-5 flex-1 overflow-y-auto space-y-3">
+                    <span id="notes-date" class="text-[11px] text-slate-400 block text-center">16 November 2026, 22:50</span>
+                    <h2 id="notes-title" class="text-lg font-bold text-amber-300 leading-snug">
+                        daftar belanjaan bulan ini.
+                    </h2>
+                    <p id="notes-body" class="text-xs text-slate-200 whitespace-pre-line leading-relaxed">
+                        1. Beras 5kg
+                        2. Minyak goreng 2L
+                        3. Telur ayam 1kg
+                        4. Sayuran segar (bayam, kangkung, wortel)
+                        5. Buah-buahan (apel, pisang, jeruk)
+                        6. Daging ayam 1kg
+                        7. Susu UHT 1L
+                        8. Roti tawar 1 bungkus
+                        9. Gula pasir 1kg
+                        10. Kopi bubuk 250g
+                    </p>
+                </div>
+            </div>
+
+            <!-- HOME INDICATOR BAR BAWAH IPHONE -->
+            <div class="relative z-30 py-2 flex justify-center shrink-0">
+                <button onclick="handleHomeBarClick()" title="Home Bar iPhone" class="w-32 h-1.5 rounded-full bg-white/70 hover:bg-white transition"></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-slate-800/95 border border-slate-700 text-white px-4 py-2 rounded-full text-xs shadow-2xl opacity-0 pointer-events-none transition-opacity duration-300">
+        Notifikasi
+    </div>
+
+    <script>
+        // =========================================================================
+        // 1. HELPER SVG PLACEHOLDER, IMAGE FALLBACK & AUDIO
+        // =========================================================================
+        function makeSvgDataUrl(c1, c2, label) {
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
+                <defs>
+                    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="${c1}"/>
+                        <stop offset="100%" stop-color="${c2}"/>
+                    </linearGradient>
+                </defs>
+                <rect width="400" height="400" fill="url(#g)"/>
+                <text x="50%" y="52%" dominant-baseline="middle" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="44" fill="rgba(255,255,255,0.9)">${label}</text>
+            </svg>`;
+            return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+        }
+
+        function imgSrcToDataUrl(src, fallbackLabel = 'AU', c1 = '#1e293b', c2 = '#0f172a') {
+            if (!src) return makeSvgDataUrl(c1, c2, fallbackLabel);
+            return src;
+        }
+
+        const DEFAULT_WALLPAPER = makeSvgDataUrl('#3b0764', '#4c1d95', '');
+
+        let soundEnabled = false;
+        let synth = null;
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const islandText = document.getElementById('island-text');
+            const islandDot = document.getElementById('island-sound-dot');
+            if (soundEnabled) {
+                if (typeof Tone !== 'undefined') {
+                    Tone.start();
+                    if (!synth) synth = new Tone.Synth().toDestination();
+                }
+                islandText.textContent = 'Ring';
+                islandDot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+                playTone('C5', '16n');
+                showToast('Suara notifikasi aktif');
+            } else {
+                islandText.textContent = 'Silent';
+                islandDot.className = 'w-2 h-2 rounded-full bg-rose-500/80';
+                showToast('Mode senyap aktif');
+            }
+        }
+
+        function playTone(note, duration) {
+            if (!soundEnabled || typeof Tone === 'undefined') return;
+            try {
+                if (!synth) synth = new Tone.Synth().toDestination();
+                synth.triggerAttackRelease(note, duration);
+            } catch (e) {}
+        }
+
+        let toastTimer = null;
+        function showToast(msg) {
+            const el = document.getElementById('toast');
+            el.textContent = msg;
+            el.classList.remove('opacity-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                el.classList.add('opacity-0');
+            }, 2200);
+        }
+
+        // =========================================================================
+        // 2. DATA CERITA AU (EDIT PIN, WALLPAPER, FOTO, & TEKS DI SINI)
+        // =========================================================================
+        const AU_DATA = {
+            pin: '0612',
+            wallpaper: 'wpp lana.jpeg',
+            widget: {
+                city: 'Bogor',
+                temp: '19°',
+                cond: 'Hujan Malam',
+                range: 'T:23° R:17°',
+                day: 'SENIN',
+                dateNum: '16',
+                noteTag: 'Daftar Belanjaan'
+            },
+            lockScreen: {
+                time: '23:42',
+                date: 'Senin, 16 November',
+                notif1: {
+                    title: 'atm berjalan gue',
+                    time: '24m lalu',
+                    body: 'sayang, maaf ya aku pulang telat mungkin pulang pagi maaf ya sayang',
+                    avatar: imgSrcToDataUrl('arthur.jpeg', 'AR', '#1e3a8a', '#0f172a')
+                },
+                notif2: {
+                    title: 'selenn luvv',
+                    time: '9m lalu',
+                    body: 'aku kerumah mu ya? no no nangis dulu.',
+                    avatar: imgSrcToDataUrl('teman.jpeg', 'SL', '#9d174d', '#4c0519')
+                },
+                notif3: {
+                    title: 'DANA',
+                    time: 'sekarang',
+                    body: 'Transaksi Rp 4.000.000 dari Bank BCA ke DANA berhasil. Saldo DANA kamu sekarang Rp 10.000.000.'
+                }
+            },
+            whatsapp: {
+                ownerName: 'lanaa',
+                contacts: [
+                    {
+                        id: 'c_suami',
+                        name: 'atm berjalan gue',
+                        avatar: imgSrcToDataUrl('arthur.jpeg', 'AR', '#1e3a8a', '#0f172a'),
+                        status: 'terakhir dilihat hari ini pukul 23.18',
+                        lastTime: '23.18',
+                        unread: 1,
+                        pinned: true,
+                        messages: [
+                            { sender: 'me', text: 'sayang, kamu pulang engga?', time: '19.15' },
+                            { sender: 'me', text: 'sayang?', time: '21.04' },
+                            { sender: 'me', text: 'aku padahal uda effort bikin makan malam banya buat kita.', time: '22.10' },
+                            { sender: 'them', text: 'sayang, maaf ya aku pulang telat mungkin pulang pagi maaf ya sayang', time: '23.18' }
+                        ],
+                        choices: [
+                            {
+                                label: 'yahhhh...yauda kalo gitu. aku tidur dulu.',
+                                reply: 'maaf ya sayang, besok aku ganti waktu yang hilang ya sayang. aku janji.',
+                                replyQuoteSender: 'atm berjalan gue',
+                                replyQuoteText: 'sayang, maaf ya aku pulang telat mungkin pulang pagi maaf ya sayang'
+                            },
+                            {
+                                label: 'ok, tpi aku ke mau keluar rumah ya?',
+                                reply: 'sayang liat jam. dirumah aja. nanti kalo kenapa kenapa juga aku yang repot.'
+                            }
+                        ]
+                    },
+                    {
+                        id: 'c_sahabat',
+                        name: 'selenn luvv',
+                        avatar: imgSrcToDataUrl('teman.jpeg', 'SL', '#9d174d', '#4c0519'),
+                        status: 'online',
+                        lastTime: '23.33',
+                        unread: 1,
+                        pinned: true,
+                        messages: [
+                            { sender: 'me', text: 'sel, aku bosen banget nungguin di rumah sendirian.', time: '23.25' },
+                            { sender: 'them', text: 'aku kerumah mu ya? no no nangis dulu.', time: '23.33' }
+                        ],
+                        choices: [
+                            {
+                                label: 'boleh sini sel, bawain cemilan ya.',
+                                reply: 'siap otw! tahan dulu nangisnya ya.'
+                            },
+                            {
+                                label: 'nggak usah deh sel, udah malem juga.',
+                                reply: 'yaudah kabarin terus ya, jangan diem aja.'
+                            }
+                        ]
+                    },
+                    {
+                        id: 'c_mama',
+                        name: 'Mama Mertua',
+                        avatar: imgSrcToDataUrl('mama.jpeg', 'MM', '#065f46', '#022c22'),
+                        status: 'terakhir dilihat kemarin',
+                        lastTime: 'Kemarin',
+                        unread: 0,
+                        pinned: false,
+                        messages: [
+                            { sender: 'them', text: 'Nak, akhir pekan jadi mampir ke rumah Mama kan?', time: '16.40' },
+                            { sender: 'me', text: 'InsyaAllah ya Ma, nanti aku kabarin lagi.', time: '17.02' }
+                        ],
+                        choices: []
+                    }
+                ]
+            },
+            twitter: {
+                avatar: imgSrcToDataUrl('profile ig.jpeg', 'OC', '#4c1d95', '#1e1b4b'),
+                tweets: [
+                    {
+                        id: 'tw1',
+                        name: 'ochell',
+                        handle: '@ochellmalam_',
+                        time: '14m',
+                        avatar: imgSrcToDataUrl('profile ig.jpeg', 'OC', '#4c1d95', '#1e1b4b'),
+                        text: 'makan malam udah disiapin dari tadi, tapi yang ditunggu selalu punya alasan pulang pagi.',
+                        replies: 4,
+                        reposts: 12,
+                        likes: 47,
+                        liked: false,
+                        reposted: false
+                    },
+                    {
+                        id: 'tw2',
+                        name: 'ochell',
+                        handle: '@ochellmalam_',
+                        time: '1j',
+                        avatar: imgSrcToDataUrl('profile ig.jpeg', 'OC', '#4c1d95', '#1e1b4b'),
+                        text: 'kalau nanya mau keluar malah disuruh liat jam. padahal yang nunggu dari sore nggak pernah dihitung waktunya.',
+                        replies: 2,
+                        reposts: 5,
+                        likes: 31,
+                        liked: true,
+                        reposted: false
+                    },
+                    {
+                        id: 'tw3',
+                        name: 'selenn',
+                        handle: '@selennluvv_',
+                        time: '18m',
+                        avatar: imgSrcToDataUrl('teman.jpeg', 'SL', '#9d174d', '#4c0519'),
+                        text: 'nangis dulu baru cerita, peluk dari jauh ya.',
+                        replies: 1,
+                        reposts: 19,
+                        likes: 84,
+                        liked: false,
+                        reposted: true
+                    }
+                ]
+            },
+            instagram: {
+                username: 'ochell',
+                displayName: 'Ochell',
+                avatar: imgSrcToDataUrl('profile ig.jpeg', 'OC', '#4c1d95', '#1e1b4b'),
+                followers: '1,4jt',
+                following: '11',
+                bio: 'idk.',
+                story: {
+                    time: '12m',
+                    image: imgSrcToDataUrl('story-ig.jpg', 'Story', '#0f172a', '#1e293b'),
+                    caption: '"with my self."'
+                },
+                posts: [
+                    {
+                        id: 'p1',
+                        image: imgSrcToDataUrl('story-ig.jpg', 'Makan Malam', '#1e293b', '#0f172a'),
+                        caption: 'with my self.',
+                        likes: 24,
+                        liked: false,
+                        time: '2 jam lalu',
+                        comments: [
+                            { user: 'selennluvv_', text: 'sini aku temenin ❤️' }
+                        ]
+                    }
+                ]
+            },
+            gallery: [
+                {
+                    id: 'g1',
+                    image: imgSrcToDataUrl('story-ig.jpg', 'Meja Makan', '#1e293b', '#334155'),
+                    date: '16 Nov • 22:15',
+                    location: 'Rumah',
+                    story: 'Menyiapkan makan malam sendiri sambil menunggu kabar.'
+                },
+                {
+                    id: 'g2',
+                    image: imgSrcToDataUrl('arthur.jpeg', 'Arthur', '#0f172a', '#1e3a8a'),
+                    date: '16 Nov • 19:00',
+                    location: 'Rumah',
+                    story: 'Foto terakhir sebelum izin pulang telat.'
+                },
+                {
+                    id: 'g3',
+                    image: imgSrcToDataUrl('teman.jpeg', 'Selenn', '#14532d', '#052e16'),
+                    date: '16 Nov • 23:33',
+                    location: 'Chat',
+                    story: 'Selalu ada saat butuh tempat cerita.'
+                }
+            ],
+            dana: {
+                balance: 'Rp 10.000.000',
+                amount: '+ Rp 4.000.000',
+                merchant: 'Transaksi',
+                time: '23:39 WIB',
+                note: 'Berhasil menerima transfer dari Bank BCA. Terima kasih telah menggunakan DANA untuk transaksi ini. Semoga hari Anda menyenangkan!'
+            },
+            notes: {
+                date: '16 November 2026, 22:50',
+                title: 'daftar belanjaan bulan ini.',
+                body: '1. Beras 5kg\n2. Minyak goreng 2L\n3. Telur ayam 1kg\n4. Sayuran segar (bayam, kangkung, wortel)\n5. Buah-buahan (apel, pisang, jeruk)\n6. Daging ayam 1kg\n7. Susu UHT 1L\n8. Roti tawar 1 bungkus\n9. Gula pasir 1kg\n10. Kopi bubuk 250g'
+            }
+        };
+
+        let auData = JSON.parse(JSON.stringify(AU_DATA));
+        let enteredPin = '';
+        let pendingTargetApp = null;
+        let activeWaContactId = null;
+
+        function setTextIfExists(id, value) {
+            const el = document.getElementById(id);
+            if (el && value !== undefined && value !== null) {
+                el.textContent = value;
+            }
+        }
+
+        function setSrcIfExists(id, value) {
+            const el = document.getElementById(id);
+            if (el && value) {
+                el.src = value;
+            }
+        }
+
+        // =========================================================================
+        // 3. RENDER UTAMA SEMUA LAYAR
+        // =========================================================================
+        function renderAllScreens() {
+            const screen = document.getElementById('iphone-screen');
+            if (screen && auData.wallpaper) {
+                screen.style.backgroundImage = `url('${auData.wallpaper}')`;
+            }
+
+            const timeColon = auData.lockScreen.time || '23:42';
+            const timeDot = timeColon.replace(':', '.');
+
+            setTextIfExists('status-time', timeDot);
+            setTextIfExists('lock-time', timeColon);
+            setTextIfExists('lock-date', auData.lockScreen.date);
+
+            if (auData.widget) {
+                setTextIfExists('widget-city', auData.widget.city);
+                setTextIfExists('widget-temp', auData.widget.temp);
+                setTextIfExists('widget-cond', auData.widget.cond);
+                setTextIfExists('widget-range', auData.widget.range);
+                setTextIfExists('widget-day-label', auData.widget.day);
+                setTextIfExists('widget-date-num', auData.widget.dateNum);
+                setTextIfExists('widget-note-tag', auData.widget.noteTag);
+            }
+
+            setSrcIfExists('ls-n1-img', auData.lockScreen.notif1.avatar);
+            setTextIfExists('ls-n1-title', auData.lockScreen.notif1.title);
+            setTextIfExists('ls-n1-time', auData.lockScreen.notif1.time);
+            setTextIfExists('ls-n1-body', auData.lockScreen.notif1.body);
+
+            setSrcIfExists('ls-n2-img', auData.lockScreen.notif2.avatar);
+            setTextIfExists('ls-n2-title', auData.lockScreen.notif2.title);
+            setTextIfExists('ls-n2-time', auData.lockScreen.notif2.time);
+            setTextIfExists('ls-n2-body', auData.lockScreen.notif2.body);
+
+            setTextIfExists('ls-n3-title', auData.lockScreen.notif3.title);
+            setTextIfExists('ls-n3-time', auData.lockScreen.notif3.time);
+            setTextIfExists('ls-n3-body', auData.lockScreen.notif3.body);
+
+            renderWaContacts();
+            renderTwitter();
+            renderInstagram();
+            renderGallery();
+            renderDana();
+            renderNotes();
+        }
+
+        // =========================================================================
+        // 4. NAVIGASI USAP LAYAR KUNCI & PIN 0612
+        // =========================================================================
+        function swipeUpToPasscode(targetApp = null) {
+            const lockScreen = document.getElementById('screen-lock');
+            if (!lockScreen || lockScreen.classList.contains('hidden')) return;
+
+            pendingTargetApp = targetApp;
+            playTone('C5', '32n');
+            lockScreen.style.transform = 'translateY(-100%)';
+            lockScreen.style.opacity = '0';
+
+            setTimeout(() => {
+                lockScreen.classList.add('hidden');
+                lockScreen.style.transform = '';
+                lockScreen.style.opacity = '';
+                openPasscodeScreen();
+            }, 220);
+        }
+
+        function openPasscodeScreen() {
+            enteredPin = '';
+            updatePasscodeDots();
+            document.getElementById('screen-passcode').classList.remove('hidden');
+        }
+
+        function cancelPasscode() {
+            document.getElementById('screen-passcode').classList.add('hidden');
+            const lockScreen = document.getElementById('screen-lock');
+            lockScreen.style.transform = '';
+            lockScreen.style.opacity = '1';
+            lockScreen.classList.remove('hidden');
+            pendingTargetApp = null;
+        }
+
+        function pressPinDigit(digit) {
+            if (enteredPin.length < 4) {
+                enteredPin += digit;
+                updatePasscodeDots();
+                playTone('C5', '32n');
+            }
+            if (enteredPin.length === 4) {
+                setTimeout(() => {
+                    if (enteredPin === auData.pin) {
+                        document.getElementById('screen-passcode').classList.add('hidden');
+                        if (pendingTargetApp) {
+                            const appToOpen = pendingTargetApp;
+                            pendingTargetApp = null;
+                            openApp(appToOpen);
+                        } else {
+                            document.getElementById('screen-home').classList.remove('hidden');
+                        }
+                        showToast('Ponsel berhasil dibuka');
+                    } else {
+                        showToast('Kode sandi salah');
+                        const box = document.getElementById('passcode-dots');
+                        box.classList.add('animate-shake');
+                        setTimeout(() => box.classList.remove('animate-shake'), 400);
+                        enteredPin = '';
+                        updatePasscodeDots();
+                    }
+                }, 180);
+            }
+        }
+
+        function updatePasscodeDots() {
+            const dots = document.getElementById('passcode-dots').children;
+            for (let i = 0; i < dots.length; i++) {
+                if (i < enteredPin.length) {
+                    dots[i].className = 'w-3.5 h-3.5 rounded-full bg-white transition';
+                } else {
+                    dots[i].className = 'w-3.5 h-3.5 rounded-full border-2 border-white/80 bg-transparent transition';
+                }
+            }
+        }
+
+        function lockPhoneNow() {
+            ['screen-home', 'screen-passcode', 'app-wa', 'app-twitter', 'app-ig', 'app-gallery', 'app-dana', 'app-notes']
+                .forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) el.classList.add('hidden');
+                });
+
+            const lockScreen = document.getElementById('screen-lock');
+            lockScreen.style.transform = '';
+            lockScreen.style.opacity = '1';
+            lockScreen.classList.remove('hidden');
+
+            closeWaRoom();
+            closeIgStory();
+            closeGalleryDetail();
+            showToast('Layar dikunci');
+        }
+
+        function goHomeScreen() {
+            ['app-wa', 'app-twitter', 'app-ig', 'app-gallery', 'app-dana', 'app-notes']
+                .forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) el.classList.add('hidden');
+                });
+            document.getElementById('screen-home').classList.remove('hidden');
+        }
+
+        function openApp(appName) {
+            document.getElementById('screen-home').classList.add('hidden');
+            if (appName === 'wa') {
+                document.getElementById('app-wa').classList.remove('hidden');
+                renderWaContacts();
+            } else if (appName === 'twitter') {
+                document.getElementById('app-twitter').classList.remove('hidden');
+                renderTwitter();
+            } else if (appName === 'ig') {
+                document.getElementById('app-ig').classList.remove('hidden');
+                renderInstagram();
+            } else if (appName === 'gallery') {
+                document.getElementById('app-gallery').classList.remove('hidden');
+                renderGallery();
+            } else if (appName === 'dana') {
+                document.getElementById('app-dana').classList.remove('hidden');
+                renderDana();
+            } else if (appName === 'notes') {
+                document.getElementById('app-notes').classList.remove('hidden');
+                renderNotes();
+            }
+        }
+
+        function handleHomeBarClick() {
+            if (!document.getElementById('screen-lock').classList.contains('hidden')) {
+                swipeUpToPasscode();
+                return;
+            }
+            if (!document.getElementById('screen-passcode').classList.contains('hidden')) {
+                cancelPasscode();
+                return;
+            }
+            goHomeScreen();
+        }
+
+        (function initSwipeToUnlock() {
+            const lockEl = document.getElementById('screen-lock');
+            let startY = 0;
+            let currentY = 0;
+            let isDragging = false;
+
+            function onStart(y) {
+                startY = y;
+                currentY = y;
+                isDragging = true;
+                lockEl.style.transition = 'none';
+            }
+
+            function onMove(y) {
+                if (!isDragging) return;
+                currentY = y;
+                const deltaY = currentY - startY;
+                if (deltaY < 0) {
+                    lockEl.style.transform = `translateY(${deltaY}px)`;
+                    lockEl.style.opacity = Math.max(0.2, 1 + deltaY / 350);
+                }
+            }
+
+            function onEnd() {
+                if (!isDragging) return;
+                isDragging = false;
+                lockEl.style.transition = 'all 0.28s ease-out';
+                const deltaY = currentY - startY;
+                if (deltaY < -70) {
+                    swipeUpToPasscode();
+                } else {
+                    lockEl.style.transform = 'translateY(0)';
+                    lockEl.style.opacity = '1';
+                }
+            }
+
+            lockEl.addEventListener('touchstart', e => onStart(e.touches[0].clientY), { passive: true });
+            lockEl.addEventListener('touchmove', e => onMove(e.touches[0].clientY), { passive: true });
+            lockEl.addEventListener('touchend', onEnd);
+
+            lockEl.addEventListener('mousedown', e => {
+                if (e.target.closest('button')) return;
+                onStart(e.clientY);
+            });
+            window.addEventListener('mousemove', e => onMove(e.clientY));
+            window.addEventListener('mouseup', onEnd);
+        })();
+
+        // =========================================================================
+        // 5. APLIKASI WHATSAPP
+        // =========================================================================
+        function renderWaContacts() {
+            const list = document.getElementById('wa-contacts-container');
+            const searchInput = document.getElementById('wa-search-input');
+            const keyword = searchInput ? searchInput.value.trim().toLowerCase() : '';
+            list.innerHTML = '';
+
+            let totalUnread = 0;
+            auData.whatsapp.contacts.forEach(c => {
+                totalUnread += Number(c.unread || 0);
+                const lastMsg = c.messages[c.messages.length - 1];
+                const rawText = lastMsg ? lastMsg.text : '';
+                if (keyword && !c.name.toLowerCase().includes(keyword) && !rawText.toLowerCase().includes(keyword)) {
+                    return;
+                }
+
+                const previewText = lastMsg ? (lastMsg.sender === 'me' ? `<span class="text-sky-400">✓✓</span> ${lastMsg.text}` : lastMsg.text) : '';
+
+                const item = document.createElement('button');
+                item.className = 'w-full px-4 py-3 flex items-center gap-3 hover:bg-white/5 transition text-left';
+                item.onclick = () => openWaRoom(c.id);
+                item.innerHTML = `
+                    <img src="${c.avatar}" alt="" class="w-12 h-12 rounded-full object-cover bg-slate-800 shrink-0 ${c.unread > 0 ? 'ring-2 ring-[#25D366]' : ''}">
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center justify-between">
+                            <h4 class="text-[14px] font-bold text-white truncate">${c.name}</h4>
+                            <span class="text-[11px] ${c.unread > 0 ? 'text-[#25D366] font-semibold' : 'text-slate-400'}">${c.lastTime}</span>
+                        </div>
+                        <div class="flex items-center justify-between gap-2 mt-0.5">
+                            <p class="text-[12.5px] text-slate-400 truncate">${previewText}</p>
+                            <div class="flex items-center gap-1.5 shrink-0">
+                                ${c.pinned ? '<i class="fa-solid fa-thumbtack text-[10px] text-slate-500 rotate-45"></i>' : ''}
+                                ${c.unread > 0 ? `<span class="min-w-[19px] h-[19px] px-1.5 rounded-full bg-[#25D366] text-black text-[11px] font-extrabold flex items-center justify-center">${c.unread}</span>` : ''}
+                            </div>
+                        </div>
+                    </div>
+                `;
+                list.appendChild(item);
+            });
+
+            const badge = document.getElementById('badge-wa-count');
+            badge.textContent = totalUnread;
+            badge.classList.toggle('hidden', totalUnread <= 0);
+        }
+
+        function openWaRoom(contactId) {
+            activeWaContactId = contactId;
+            const contact = auData.whatsapp.contacts.find(c => c.id === contactId);
+            if (!contact) return;
+
+            contact.unread = 0;
+            renderWaContacts();
+
+            document.getElementById('wa-list-view').classList.add('hidden');
+            document.getElementById('wa-room-view').classList.remove('hidden');
+            setSrcIfExists('wa-room-avatar', contact.avatar);
+            setTextIfExists('wa-room-name', contact.name);
+            setTextIfExists('wa-room-status', contact.status);
+
+            renderWaMessages(contact);
+            renderWaChoices(contact);
+        }
+
+        function closeWaRoom() {
+            activeWaContactId = null;
+            document.getElementById('wa-room-view').classList.add('hidden');
+            document.getElementById('wa-list-view').classList.remove('hidden');
+        }
+
+        function renderWaMessages(contact) {
+            const box = document.getElementById('wa-room-messages');
+            box.innerHTML = '';
+            contact.messages.forEach(m => {
+                const isMe = m.sender === 'me';
+                const row = document.createElement('div');
+                row.className = `flex flex-col ${isMe ? 'items-end' : 'items-start'}`;
+
+                const quoteHtml = m.quoteText ? `
+                    <div class="mb-1.5 px-2.5 py-1.5 rounded-lg border-l-[3px] ${isMe ? 'bg-black/30 border-emerald-400 text-slate-200' : 'bg-black/25 border-sky-400 text-slate-300'} text-[11px]">
+                        <div class="font-bold text-[10.5px] ${isMe ? 'text-emerald-300' : 'text-sky-300'}">${m.quoteSender || contact.name}</div>
+                        <div class="truncate opacity-90">${m.quoteText}</div>
+                    </div>
+                ` : '';
+
+                row.innerHTML = `
+                    <div class="max-w-[82%] px-3 py-1.5 shadow-sm text-[13.5px] leading-snug ${isMe ? 'wa-bubble-me' : 'wa-bubble-them'}">
+                        ${quoteHtml}
+                        <div class="flex flex-wrap items-end gap-2">
+                            <span class="break-words">${m.text || ''}</span>
+                            <span class="inline-flex items-center gap-0.5 text-[10px] ml-auto shrink-0 ${isMe ? 'text-white/65' : 'text-slate-400'}">
+                                <span>${m.time || ''}</span>
+                                ${isMe ? '<i class="fa-solid fa-check-double text-sky-300 text-[9px]"></i>' : ''}
+                            </span>
+                        </div>
+                    </div>
+                `;
+                box.appendChild(row);
+            });
+            box.scrollTop = box.scrollHeight;
+        }
+
+        function renderWaChoices(contact) {
+            const area = document.getElementById('wa-room-choices');
+            area.innerHTML = '';
+            if (!contact.choices || contact.choices.length === 0) {
+                area.classList.add('hidden');
+                return;
+            }
+            area.classList.remove('hidden');
+            contact.choices.forEach((ch, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'w-full text-left px-3 py-2 rounded-xl bg-[#1f2c34] hover:bg-[#2a3942] border border-white/10 text-[12px] text-white font-medium flex items-center justify-between gap-2 shadow-sm transition';
+                btn.innerHTML = `
+                    <span class="line-clamp-2">${ch.label}</span>
+                    <i class="fa-solid fa-paper-plane text-[#25D366] text-[11px] shrink-0"></i>
+                `;
+                btn.onclick = () => sendWaChoice(contact.id, idx);
+                area.appendChild(btn);
+            });
+        }
+
+        function handleFreeWaInput(e) {
+            e.preventDefault();
+            const input = document.getElementById('wa-free-input');
+            const text = input.value.trim();
+            if (!text || !activeWaContactId) return;
+            const contact = auData.whatsapp.contacts.find(c => c.id === activeWaContactId);
+            if (!contact) return;
+
+            playTone('E5', '32n');
+            contact.messages.push({
+                sender: 'me',
+                text: text,
+                time: auData.lockScreen.time.replace(':', '.')
+            });
+            input.value = '';
+            renderWaMessages(contact);
+            renderWaContacts();
+        }
+
+        async function sendWaChoice(contactId, idx) {
+            const contact = auData.whatsapp.contacts.find(c => c.id === contactId);
+            if (!contact) return;
+            const ch = contact.choices[idx];
+            if (!ch) return;
+
+            playTone('E5', '32n');
+            const currentTimeDot = auData.lockScreen.time.replace(':', '.');
+            contact.messages.push({
+                sender: 'me',
+                text: ch.label,
+                time: currentTimeDot,
+                quoteSender: ch.replyQuoteSender || '',
+                quoteText: ch.replyQuoteText || ''
+            });
+            renderWaMessages(contact);
+
+            const area = document.getElementById('wa-room-choices');
+            area.innerHTML = `<p class="text-[11px] text-white/80 text-center py-0.5">Mengirim...</p>`;
+
+            if (ch.reply && ch.reply.trim() !== '') {
+                const typing = document.getElementById('wa-room-typing');
+                const statusEl = document.getElementById('wa-room-status');
+                const oldStatus = statusEl.textContent;
+
+                typing.classList.remove('hidden');
+                statusEl.textContent = 'sedang mengetik...';
+
+                await new Promise(r => setTimeout(r, 1100));
+
+                typing.classList.add('hidden');
+                statusEl.textContent = oldStatus;
+
+                playTone('A5', '16n');
+                contact.messages.push({
+                    sender: 'them',
+                    text: ch.reply,
+                    time: ch.replyTime || currentTimeDot
+                });
+                renderWaMessages(contact);
+            }
+
+            renderWaContacts();
+            area.innerHTML = `
+                <div class="flex gap-2">
+                    <button onclick="renderWaChoices(auData.whatsapp.contacts.find(c=>c.id==='${contactId}'))" class="flex-1 py-1.5 rounded-xl bg-[#2a3942] text-[11px] text-white font-semibold">Opsi Lain</button>
+                    <button onclick="closeWaRoom()" class="flex-1 py-1.5 rounded-xl bg-[#00a884] text-[11px] text-black font-bold">Daftar Chat</button>
+                </div>
+            `;
+        }
+
+        // =========================================================================
+        // 6. APLIKASI TWITTER / X
+        // =========================================================================
+        function renderTwitter() {
+            const tw = auData.twitter;
+            setSrcIfExists('tw-header-avatar', tw.avatar);
+            const box = document.getElementById('twitter-feed-container');
+            box.innerHTML = '';
+
+            tw.tweets.forEach((t, idx) => {
+                const card = document.createElement('div');
+                card.className = 'p-3.5 flex gap-3 hover:bg-white/[0.02] transition';
+                card.innerHTML = `
+                    <img src="${t.avatar}" alt="" class="w-10 h-10 rounded-full object-cover shrink-0">
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center gap-1.5 text-xs">
+                            <span class="font-bold text-white truncate">${t.name}</span>
+                            <span class="text-slate-500 truncate">${t.handle}</span>
+                            <span class="text-slate-500">·</span>
+                            <span class="text-slate-500 shrink-0">${t.time}</span>
+                        </div>
+                        <p class="text-[12.5px] text-slate-200 leading-relaxed mt-1 whitespace-pre-line">${t.text}</p>
+                        <div class="flex items-center justify-between max-w-[230px] mt-2.5 text-slate-500 text-xs">
+                            <button onclick="showToast('${t.replies} balasan')" class="flex items-center gap-1 hover:text-sky-400">
+                                <i class="fa-regular fa-comment"></i>
+                                <span>${t.replies}</span>
+                            </button>
+                            <button onclick="toggleTweetRepost(${idx})" class="flex items-center gap-1 ${t.reposted ? 'text-emerald-400' : 'hover:text-emerald-400'}">
+                                <i class="fa-solid fa-retweet"></i>
+                                <span>${t.reposts}</span>
+                            </button>
+                            <button onclick="toggleTweetLike(${idx})" class="flex items-center gap-1 ${t.liked ? 'text-rose-500' : 'hover:text-rose-500'}">
+                                <i class="${t.liked ? 'fa-solid' : 'fa-regular'} fa-heart"></i>
+                                <span>${t.likes}</span>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                box.appendChild(card);
+            });
+        }
+
+        function toggleTweetLike(idx) {
+            const t = auData.twitter.tweets[idx];
+            if (!t) return;
+            t.liked = !t.liked;
+            t.likes += t.liked ? 1 : -1;
+            playTone('G5', '32n');
+            renderTwitter();
+        }
+
+        function toggleTweetRepost(idx) {
+            const t = auData.twitter.tweets[idx];
+            if (!t) return;
+            t.reposted = !t.reposted;
+            t.reposts += t.reposted ? 1 : -1;
+            playTone('E5', '32n');
+            renderTwitter();
+        }
+
+        // =========================================================================
+        // 7. APLIKASI INSTAGRAM
+        // =========================================================================
+        function renderInstagram() {
+            const ig = auData.instagram;
+            setTextIfExists('ig-username-top', ig.username);
+            setSrcIfExists('ig-avatar', ig.avatar);
+            setTextIfExists('ig-stat-posts', ig.posts.length);
+            setTextIfExists('ig-stat-followers', ig.followers);
+            setTextIfExists('ig-stat-following', ig.following);
+            setTextIfExists('ig-display-name', ig.displayName);
+            setTextIfExists('ig-bio', ig.bio);
+
+            setSrcIfExists('ig-story-img', ig.story.image);
+            setSrcIfExists('ig-story-mini-avatar', ig.avatar);
+            setTextIfExists('ig-story-user', ig.username);
+            setTextIfExists('ig-story-time', ig.story.time);
+            setTextIfExists('ig-story-caption', ig.story.caption);
+
+            const feed = document.getElementById('ig-feed-container');
+            feed.innerHTML = '';
+            ig.posts.forEach((post, pIdx) => {
+                const card = document.createElement('div');
+                card.className = 'py-3 space-y-2.5';
+                const commentsHtml = (post.comments || []).map(cm =>
+                    `<p class="text-[11.5px]"><span class="font-bold text-white mr-1">${cm.user}</span><span class="text-slate-300">${cm.text}</span></p>`
+                ).join('');
+
+                card.innerHTML = `
+                    <div class="px-3.5 flex items-center gap-2">
+                        <img src="${ig.avatar}" alt="" class="w-7 h-7 rounded-full object-cover">
+                        <span class="text-xs font-bold">${ig.username}</span>
+                        <span class="text-[10.5px] text-slate-500 ml-auto">${post.time}</span>
+                    </div>
+                    <img src="${post.image}" alt="" class="w-full aspect-square object-cover bg-slate-900">
+                    <div class="px-3.5 space-y-1.5">
+                        <div class="flex items-center gap-3.5 text-lg">
+                            <button onclick="toggleIgLike(${pIdx})" class="${post.liked ? 'text-rose-500' : 'text-white'} transition active:scale-125">
+                                <i class="${post.liked ? 'fa-solid' : 'fa-regular'} fa-heart"></i>
+                            </button>
+                            <i class="fa-regular fa-comment text-white/90"></i>
+                            <i class="fa-regular fa-paper-plane text-white/90"></i>
+                        </div>
+                        <p class="text-xs font-bold">${post.likes} suka</p>
+                        <p class="text-[12px] leading-relaxed"><span class="font-bold mr-1.5">${ig.username}</span><span class="text-slate-200">${post.caption}</span></p>
+                        <div class="space-y-1 pt-0.5">${commentsHtml}</div>
+                    </div>
+                `;
+                feed.appendChild(card);
+            });
+        }
+
+        function toggleIgLike(idx) {
+            const p = auData.instagram.posts[idx];
+            if (!p) return;
+            p.liked = !p.liked;
+            p.likes += p.liked ? 1 : -1;
+            playTone('G5', '32n');
+            renderInstagram();
+        }
+
+        function openIgStory() {
+            document.getElementById('ig-story-modal').classList.remove('hidden');
+        }
+        function closeIgStory() {
+            document.getElementById('ig-story-modal').classList.add('hidden');
+        }
+
+        // =========================================================================
+        // 8. APLIKASI GALERI, DANA & CATATAN
+        // =========================================================================
+        function renderGallery() {
+            const grid = document.getElementById('gallery-grid');
+            grid.innerHTML = '';
+            auData.gallery.forEach((item, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'aspect-square overflow-hidden rounded-lg bg-slate-900 relative group';
+                btn.onclick = () => openGalleryDetail(idx);
+                btn.innerHTML = `
+                    <img src="${item.image}" alt="" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                    <span class="absolute bottom-1 right-1 px-1.5 py-0.5 rounded bg-black/65 text-[9px] text-white/90">${item.date.split('•')[1] || ''}</span>
+                `;
+                grid.appendChild(btn);
+            });
+        }
+
+        function openGalleryDetail(idx) {
+            const item = auData.gallery[idx];
+            if (!item) return;
+            setSrcIfExists('gal-det-img', item.image);
+            setTextIfExists('gal-det-date', item.date);
+            setTextIfExists('gal-det-location', item.location);
+            setTextIfExists('gal-det-story', item.story);
+            document.getElementById('gallery-detail-modal').classList.remove('hidden');
+        }
+
+        function closeGalleryDetail() {
+            document.getElementById('gallery-detail-modal').classList.add('hidden');
+        }
+
+        function renderDana() {
+            setTextIfExists('dana-balance', auData.dana.balance);
+            setTextIfExists('dana-tx-amount', auData.dana.amount);
+            setTextIfExists('dana-tx-merchant', auData.dana.merchant);
+            setTextIfExists('dana-tx-time', auData.dana.time);
+            setTextIfExists('dana-tx-note', auData.dana.note);
+        }
+
+        function renderNotes() {
+            setTextIfExists('notes-date', auData.notes.date);
+            setTextIfExists('notes-title', auData.notes.title);
+            setTextIfExists('notes-body', auData.notes.body);
+        }
+
+        renderAllScreens();
+    </script>
+</body>
+</html>
